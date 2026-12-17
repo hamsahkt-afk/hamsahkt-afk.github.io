@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عالم همسة</title>
+<meta name="claude:search" content="معاينة موقع أعمال تفاعلي: كوكب، ثم بوابة قصر وسط حديقة لافندر فيها شلالات وطيور، ثم قاعة رخام فوق الغيوم. اللابتوب يعرض كل الأعمال، والكرة والكتب تعرض الخدمات. ثلاثة ألوان: لؤلؤي ولافندر وكحلي. Interactive 3D portfolio: planet, palace gate with garden, waterfalls and birds, then the hall. Arabic, right to left.">
+<meta name="description" content="معاينة موقع همسة كرياتيف استوديو: من الكوكب إلى القصر إلى القاعة">
+<link rel="stylesheet" href="hall.css?v=38">
+</head>
+<body class="s-planet">
+<canvas id="gl" role="img" aria-label="كوكب لؤلؤي بحلقات في الفضاء"></canvas>
+<picture id="still" aria-hidden="true"><source media="(max-aspect-ratio:4/5)" srcset="planetT-s.jpg"><img src="planet-s.jpg" alt=""></picture>
+<canvas id="walk" role="img" aria-label="جولة داخل القصر وحديقته، اسحب لتلتفت وامشِ بالأزرار"></canvas>
+<canvas id="space" aria-label="كواكب لؤلؤية ولافندر في الفضاء، تدور حولها بالسحب"></canvas>
+<video id="film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div id="tl" aria-hidden="true"><p class="l" data-a="0.15" data-b="3.0"><span class="en" lang="en" dir="ltr">By night, the idea arrives,</span><small class="ar" lang="ar" dir="rtl">بالليل تجي الفكرة،</small></p><p class="l n" data-a="4.15" data-b="6.55"><span class="en" lang="en" dir="ltr">at dawn, it takes shape,</span><small class="ar" lang="ar" dir="rtl">ومع الفجر تبان،</small></p><p class="l" data-a="7.75" data-b="9.95"><span class="en" lang="en" dir="ltr">we dive deeper into it,</span><small class="ar" lang="ar" dir="rtl">ونغوص فيها،</small></p><p class="l f" data-a="11.25" data-b="14.65"><span class="en" lang="en" dir="ltr">by day, we build it,</span><small class="ar" lang="ar" dir="rtl">وبالنهار نبنيها،</small></p><p class="l n" data-a="20.45" data-b="24.75"><span class="en" lang="en" dir="ltr">until it becomes a whole world.</span><small class="ar" lang="ar" dir="rtl">لين تصير عالم كامل.</small></p></div>
+<div id="aura" aria-hidden="true"></div>
+<div id="mist" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#" aria-label="همسة كرياتيف استوديو، ارجع للبداية"><img src="logo-mark.webp" width="216" height="240" alt=""><span><span class="en" lang="en" dir="ltr">Hamsah Creative Studio</span><small class="ar" lang="ar">همسة كرياتيف استوديو</small></span></a>
+  <nav aria-label="الأقسام">
+    <button type="button" data-go="lap"><span><span class="en" lang="en" dir="ltr">My Work</span><small class="ar" lang="ar">أعمالي</small></span></button>
+    <button type="button" data-go="orb"><span><span class="en" lang="en" dir="ltr">Services</span><small class="ar" lang="ar">خدماتي</small></span></button>
+    <button type="button" data-go="her"><span><span class="en" lang="en" dir="ltr">About</span><small class="ar" lang="ar">عني</small></span></button>
+    <a href="https://wa.me/966567675130" target="_blank" rel="noopener"><span><span class="en" lang="en" dir="ltr">Contact</span><small class="ar" lang="ar">تواصل</small></span></a>
+  </nav>
+</header>
+<main>
+  <div id="title"><h1><span class="en" lang="en" dir="ltr">Hamsah Khateeb</span><small class="ar" lang="ar">همسة خطيب</small></h1><p><span class="en" lang="en" dir="ltr">AI advertising, from idea to delivery.</span><small class="ar" lang="ar">إعلانات بالذكاء الاصطناعي، من الفكرة إلى التسليم.</small></p><button class="btn" id="start" type="button"><span class="en" lang="en" dir="ltr">Start the journey</span><small class="ar" lang="ar">ابدأ الرحلة</small></button></div>
+  
+  <button class="btn" id="door" type="button"><span class="en" lang="en" dir="ltr">Enter the palace</span><small class="ar" lang="ar">ادخل القصر</small></button>
+  <button class="btn" id="skip" type="button"><span class="en" lang="en" dir="ltr">Skip</span><small class="ar" lang="ar">تخطَّ</small></button>
+  <a id="cta" class="btn" href="https://wa.me/966567675130" target="_blank" rel="noopener"><span class="en" lang="en" dir="ltr">Tell me what you need</span><small class="ar" lang="ar">أخبرني بما تحتاج</small></a>
+  <button type="button" id="mus" aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Music</span></button><div id="flies" role="group" aria-label="Choose the music" hidden><button type="button" class="fly" aria-pressed="true" aria-label="The Royal Journey" title="The Royal Journey"><svg viewBox="0 0 40 32" aria-hidden="true"><g class="wl"><path d="M20 16C14 4 3 1 2 8c-1 6 6 9 12 9-5 2-9 7-6 11 3 3 9-2 12-12z"/></g><g class="wr"><path d="M20 16C26 4 37 1 38 8c1 6-6 9-12 9 5 2 9 7 6 11-3 3-9-2-12-12z"/></g><path class="bd" d="M20 9c1 0 1.4 2 1.4 7S21 27 20 27s-1.4-6-1.4-11S19 9 20 9z"/></svg></button><button type="button" class="fly" aria-pressed="false" aria-label="The Grand Journey" title="The Grand Journey"><svg viewBox="0 0 40 32" aria-hidden="true"><g class="wl"><path d="M20 16C14 4 3 1 2 8c-1 6 6 9 12 9-5 2-9 7-6 11 3 3 9-2 12-12z"/></g><g class="wr"><path d="M20 16C26 4 37 1 38 8c1 6-6 9-12 9 5 2 9 7 6 11-3 3-9-2-12-12z"/></g><path class="bd" d="M20 9c1 0 1.4 2 1.4 7S21 27 20 27s-1.4-6-1.4-11S19 9 20 9z"/></svg></button></div>
+  <div id="ways"><button class="btn" id="w1" type="button"><span><span class="en" lang="en" dir="ltr">Walk the hall</span><small class="ar" lang="ar">تمشَّ في القاعة</small></span></button><button class="btn lt" id="w2" type="button"><span><span class="en" lang="en" dir="ltr">Out to the garden</span><small class="ar" lang="ar">اخرج للحديقة</small></span></button></div>
+  <p id="tip" role="status"><span class="en" lang="en" dir="ltr">Drag to look around, tap the floor to walk</span><small class="ar" lang="ar">اسحب لتلتفت، والمس الأرض لتمشي</small></p>
+  <div id="steps"></div>
+  <div id="pad" dir="ltr" role="group" aria-label="التحكم في المشي">
+    <button type="button" data-t="-1" aria-label="التفت يسارًا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2"/></svg></button>
+    <button type="button" data-s="1" aria-label="امشِ للأمام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+    <button type="button" data-s="-1" aria-label="امشِ للخلف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+    <button type="button" data-t="1" aria-label="التفت يمينًا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9h-9a7 7 0 0 0 0 14h2"/></svg></button>
+  </div>
+  <div id="spots">
+    <button type="button" class="spot" data-go="lap"><i></i><b>أعمالي</b></button>
+    <button type="button" class="spot" data-go="orb"><i></i><b>خدماتي</b></button>
+  </div>
+  <section id="lap" aria-label="أعمالي" hidden></section>
+  <section class="card" id="c-orb" aria-labelledby="h-orb" hidden><h2 id="h-orb">خدماتي</h2><div class="tabs" role="tablist" aria-label="الخدمات لمن؟"><button type="button" role="tab" id="t-ind" aria-controls="p-ind" aria-selected="true">للأفراد</button><button type="button" role="tab" id="t-biz" aria-controls="p-biz" aria-selected="false" tabindex="-1">للشركات</button></div><div class="pn" id="p-ind" role="tabpanel" aria-labelledby="t-ind" tabindex="0"><ul><li><b>سيرة ذاتية</b><span>صياغة واضحة وتصميم مرتب يبرز خبراتك.</span></li><li><b>عروض تقديمية</b><span>عرض مرتب للكلية أو العمل أو مشروعك.</span></li><li><b>رسائل توظيف</b><span>رسالة تقديم مناسبة للوظيفة التي تتقدم لها.</span></li><li><b>مشاريع بالذكاء الاصطناعي</b><span>مشاريع للكلية أو العمل، من الفكرة إلى التسليم.</span></li></ul></div><a class="btn" data-for="ind" href="https://wa.me/966567675130?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%20" target="_blank" rel="noopener">اطلب خدمتك</a><div class="pn" id="p-biz" role="tabpanel" aria-labelledby="t-biz" tabindex="0" hidden><ul><li><b>فيديو واحد</b><span>فيديو قصير جاهز للنشر لمنتج أو فكرة محددة.</span></li><li><b>مونتاج فقط</b><span>عندك اللقطات، وأنا أرتبها وأركّب النصوص والصوت.</span></li><li><b>فيديو بالذكاء الاصطناعي</b><span>إعلان يُولَّد بالكامل: فكرة ونص وصور وفيديو.</span></li><li><b>إدارة المحتوى</b><span>خطة ونشر ومتابعة لحساباتك على منصات التواصل.</span></li><li><b>إطلاق حملة</b><span>من الدراسة إلى المحتوى والنشر لمنتج أو مشروع جديد.</span></li><li><b>دراسة السوق والمنافسين</b><span>أعرف أين يقف مشروعك وأين الفرصة قبل أن نصنع المحتوى.</span></li><li><b>باقة شاملة مخصصة</b><span>تجمع ما تحتاجه من الباقات أعلاه، وتُبنى على هدفك وميزانيتك.</span></li></ul></div><a class="btn" data-for="biz" hidden href="https://wa.me/966567675130?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A%3A%20" target="_blank" rel="noopener">أخبرني بما تحتاج</a></section>
+  <section class="card" id="c-her" hidden><h2>همسة خطيب</h2><p>من جدة. مزيج من السرد الوثائقي وصناعة الأفلام والتسويق والتصميم.</p><p class="cr">الموسيقى: <bdi lang="en">The Magic Fairy, The Vault of Ambience</bdi></p></section>
+  <button class="btn" id="back" type="button" hidden>ارجع للقاعة</button>
+</main>
+<script src="space.js?v=38"></script>
+<script src="walk.js?v=38"></script>
+<script src="hall.js?v=38"></script>
+</body>
+</html>
