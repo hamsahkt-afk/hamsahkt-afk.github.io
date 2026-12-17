@@ -78,7 +78,7 @@ return({canvas:c,calm,small,ui,inside})=>{
     gl.uniform3fv(Lb.C,c_);gl.uniform2f(Lb.S,.20*dr,.20);gl.uniform1f(Lb.an,dr*lim(Math.atan2(-dz,Math.abs(dx)+.2)*.5,-.5,.5));gl.uniform2f(Lb.Q,(q%8)/8+.0006,(((i%2)*3+sd)*2+(q>>3))/12+.0004);gl.uniform1f(Lb.k,lim((z-1)*2,0,1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
   gl.bindVertexArray(null);gl.disable(gl.BLEND)};
  const draw=n=>{const v=view(),T=[H/W/tv,1/tv],full=()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height)};
-  if(to&&s>0){const r=targets();[at,to].forEach((id,i)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,r[i].f);gl.viewport(0,0,r[i].w,r[i].h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);room(id,v,T,calm||!!window.__flat)});full();gl.disable(gl.DEPTH_TEST);gl.useProgram(Pc);gl.bindVertexArray(empty);bind(0,r[0].t,Lc.A);bind(1,r[1].t,Lc.Z);gl.uniform1f(Lc.s,ss(lim((s-.2)/.6,0,1)));gl.drawArrays(gl.TRIANGLES,0,3)}
+  if(to&&s>0){const r=targets();[at,to].forEach((id,i)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,r[i].f);gl.viewport(0,0,r[i].w,r[i].h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);room(id,v,T,calm||window.__flat!==0)});full();gl.disable(gl.DEPTH_TEST);gl.useProgram(Pc);gl.bindVertexArray(empty);bind(0,r[0].t,Lc.A);bind(1,r[1].t,Lc.Z);gl.uniform1f(Lc.s,ss(lim((s-.2)/.6,0,1)));gl.drawArrays(gl.TRIANGLES,0,3)}
   else{full();gl.clearColor(.9,.88,.94,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);room(at,v,T,1)}
   if(!calm)life(n/1000,v,T);marks(v,T)};
  // a point of the world on the screen: x, y, distance
