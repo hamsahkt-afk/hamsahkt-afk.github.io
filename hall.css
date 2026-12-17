@@ -211,3 +211,12 @@ body:not(.s-planet) :is(nav,.logo span){color:var(--navy)}
 @keyframes glint{0%,62%{background-position:110% 0,0 0}100%{background-position:-60% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.btn,#start,#mus,#pad,#tip,nav,.spot b,.card,#title,.tabs{animation:none}}
 body:not(.s-planet) :is(header nav,.walk nav) :is(a,button,span){color:var(--navy)!important}
+/* phones and tablets have no hover: show the small Arabic right under the English, always */
+@media (hover:none){
+:is(button,a,h1,#title p) .bi{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+:is(button,a,h1,#title p) .bi>*{grid-area:auto}
+:is(button,a,h1,#title p) .bi>small.ar{opacity:1!important;filter:none!important;font-size:.66em!important;margin-top:.12em!important;line-height:1.2!important}
+h1 .bi>small.ar{font-size:.42em!important}
+.bi.ar-on>.en{opacity:1!important;filter:none!important}
+}
+@media (hover:none){:is(button,a) .bi>small.ar{font-size:.8em!important}header nav .bi>small.ar{font-size:.72em!important}}
