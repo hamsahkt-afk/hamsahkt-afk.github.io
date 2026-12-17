@@ -51,7 +51,7 @@ return({canvas:c,calm,small,ui,inside})=>{
  // ---- pictures: one small sheet per point first, then four sharp sides where you stop
  // one file holds several webp pictures in a row; each says its own length
  const S={},raw={};let tick=0;const file=n=>raw[n]||(raw[n]=fetch(`b/${n}.webp`).then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}).then(a=>{const v=new DataView(a),o=[];for(let i=0;i+12<a.byteLength;){let k=8+v.getUint32(i+4,true);k+=k&1;o.push(new Blob([new Uint8Array(a,i,k)],{type:'image/webp'}));i+=k}return o}).catch(e=>{delete raw[n];throw e}));
- const HI=!small&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=6144;const fetchS=id=>{const[n,k]=id.split('_'),i=k?2*k-2:0;return file(n).then(async l=>{const o=l.slice(i,i+2);if(HI&&!k&&/^[dhlr]\d$/.test(n)){try{const h=await file(n+'_h');if(h[0])o[0]=h[0]}catch(e){}}return o})};
+ const HI=!small&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=6144;const fetchS=id=>{const[n,k]=id.split('_'),i=k?2*k-2:0;return file(n).then(async l=>{const o=l.slice(i,i+2);if(HI&&!window.__noHi&&!k&&/^[dhlr]\d$/.test(n)){try{const h=await file(n+'_h');if(h[0])o[0]=h[0]}catch(e){}}return o})};
  const bmp=async b=>{try{return await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})}catch(e){const i=new Image;i.src=URL.createObjectURL(b);await i.decode();return i}};
  const get=id=>{const s=S[id]||(S[id]={});s.use=++tick;return s.p||(s.p=fetchS(id).then(q=>Promise.all(q.map(bmp))).then(async([a,d])=>{const t=await texS(a);s.d=tex(d,{near:1});s.t=t;a.close&&a.close();d.close&&d.close();trim();return s}).catch(e=>{s.p=null;throw e}))};
  const free=s=>{for(const k in s.h||{})gl.deleteTexture(s.h[k]);s.h=null;s.hp=0};
