@@ -135,7 +135,7 @@ async function enter(to,movie,key){key=key||to;if(run||(to===stage&&!isIn()&&!ou
  film.classList.remove('on');mist.classList.remove('on');if(far!==Z)await tween(1900,t=>zoom=far+(Z-far)*eout(t));else await wait(460);
  film.pause();B.classList.remove('film');run=hold=0;zoom=Z;dirty=1;if(pick(base(cur))!==cur)size();
  if(to==='planet'){ready('trip');walkIn()}if(to==='gate'){ready('hall');get(home()).catch(()=>{});door.focus({preventScroll:true})}if(to==='hall'){rest();walkIn()}else if(to==='gate')walkIn()}
-const walkIn=()=>setTimeout(()=>{if(stage==='planet'){if(mkS())Sp.load().catch(()=>{});return}if(Sp)Sp.release();if(mkW())W3.warm(pose()[0])},900);
+const walkIn=()=>setTimeout(()=>{if(stage==='planet'){if(mkS())Sp.load().catch(()=>{});return}if(Sp)Sp.release();const g=()=>{if(mkW())W3.warm(pose()[0])};window.requestIdleCallback?setTimeout(()=>requestIdleCallback(g,{timeout:3000}),2500):setTimeout(g,2500)},900);
 const tabs=[$('#t-ind'),$('#t-biz')],tab=t=>tabs.forEach(b=>{const k=b.id.slice(2),on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+k).hidden=!on;$(`[data-for=${k}]`).hidden=!on});
 tabs.forEach((b,i)=>{b.onclick=()=>tab(b);b.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.stopPropagation();tab(tabs[1-i]);tabs[1-i].focus()}}});
 // ---- walking: the same palace all the way round (walk.js)
