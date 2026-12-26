@@ -225,7 +225,7 @@ button.w span,a.w{background:linear-gradient(118deg,#ffffff4d 0,#ffffff12 26%,#f
 .ry{position:relative;display:inline-block;white-space:nowrap}.ry svg{display:block;height:1em;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:6px}.ry i{position:absolute;inset:0;overflow:hidden;opacity:0;font-size:.3em}small .ry svg{stroke-width:0}
 </style>
 <main id="view"><div id="stage" data-v="start">
- <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798307953" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798307953" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
+ <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798308277" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798308277" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
   <button id="card" aria-label="Press the card"></button><i id="ping"></i><h2 class="vh">Services for individuals, services for companies, my work and contact</h2><p id="hint"><b>Touch the card</b><small>اضغط البطاقة</small></p>
   <button class="w L menu" style="--i:0;right:1130px;top:215px" data-go="ind"><span><b>For Individuals</b><small>خدماتي للأفراد</small></span></button>
   <button class="w L menu" style="--i:2;right:1180px;top:455px" data-go="work"><span><b>My Work</b><small>ملف أعمالي</small></span></button>
@@ -254,7 +254,13 @@ const HASH=location.hash.slice(1),S=document.querySelector('#stage'),$=q=>S.quer
 const PH=matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0;let tk=$('#tk'),px=null
 if(PH){const im=new Image(1920,1080);im.id='tk';im.alt=tk.getAttribute('aria-label');im.dataset.src='ph/still.webp';px=document.createElement('canvas');px.id='px';px.width=440;px.height=744;px.setAttribute('aria-hidden','true');tk.replaceWith(im,px);tk=new Audio();tk.preload='auto'}
 const FR=[],BM=new Map(),PK=[];let pf=-1
-const pack=i=>PK[i]||(PK[i]=fetch(`ph/f${i}.bin`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const h=new DataView(b),a=h.getUint32(0,true),n=h.getUint32(4,true);let o=8+4*n;for(let k=0;k<n;k++){const l=h.getUint32(8+4*k,true);FR[a+k]=new Blob([new Uint8Array(b,o,l)],{type:'image/webp'});o+=l}for(let k=0;k<9;k++)ready1(a+k)}).catch(()=>{PK[i]=null}))
+const pack=i=>PK[i]||(PK[i]=fetch(`ph/f${i}.bin`).then(async r=>{if(!r.ok)throw 0
+ const all=+r.headers.get('content-length')||3e6;let b=new Uint8Array(all),z=0,k=0,o=0,a=0,n=0
+ const eat=()=>{const h=new DataView(b.buffer);if(!o){if(z<8)return;n=h.getUint32(4,true);if(z<8+4*n)return;a=h.getUint32(0,true);o=8+4*n}
+  while(k<n){const l=h.getUint32(8+4*k,true);if(o+l>z)return;FR[a+k]=new Blob([b.slice(o,o+l)],{type:'image/webp'});if(k<9)ready1(a+k);o+=l;k++}}
+ const add=u=>{if(z+u.length>b.length){const g=new Uint8Array((z+u.length)*2);g.set(b.subarray(0,z));b=g}b.set(u,z);z+=u.length;eat()}
+ if(r.body?.getReader){const q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;add(value)}}else add(new Uint8Array(await r.arrayBuffer()))
+ if(k<n)throw 0}).catch(()=>{PK[i]=null}))   // every picture is usable the moment it lands
 const pic=b=>window.createImageBitmap?createImageBitmap(b):new Promise((y,n)=>{const i=new Image,u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);y(i)};i.onerror=n;i.src=u})
 const HEAD=k=>[0,127,200,272,355].some(a=>k>=a&&k<a+9)   // the first pictures of every sentence stay ready, so lips and voice start together
 const ready1=k=>{if(FR[k]&&!BM.has(k)){BM.set(k,0);pic(FR[k]).then(b=>BM.get(k)===0?BM.set(k,b):b.close?.()).catch(()=>BM.delete(k))}}
@@ -264,19 +270,23 @@ function paint(){const n=Math.min(569,Math.floor(tk.currentTime*24+.02)),near=k=
  let k=n;while(k>n-2&&!BM.get(k))k--;if(k!=pf&&BM.get(k)){px.getContext('2d').drawImage(BM.get(k),0,0);pf=k}}
 // her own voice, spoken by her in the room: each choice plays its own part of the take, then she waits, smiling
 const SEG={"welcome":[0,5.252],"individuals":[5.302,8.252],"companies":[8.302,11.293],"work":[11.343,14.752]},REST=[14.802,23.74];let seg=null,wait=null,resting=false
-const TK=PH?'ph/voice.m4a':'talk_web.mp4?1798307953',ac=new AbortController();let tb
+const TK=PH?'ph/voice.m4a':'talk_web.mp4?1798308277',ac=new AbortController();let tb
 const loadTalk=()=>tb||(tb=fetch(TK,{signal:ac.signal}).then(r=>r.blob()).then(b=>{if(!tk.getAttribute('src'))tk.src=URL.createObjectURL(b)}).catch(()=>voice()))   // whole file in memory: every part starts at once, on any host
 const voice=()=>{later();if(!tk.getAttribute('src')){tk.src=TK;ac.abort()}}   // pressed before it arrived: stream it instead
-let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798307953':'journey2.mp4?1798307953';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
+let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798308277':'journey2.mp4?1798308277';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
 let fonts=0;const later=()=>{if(!fonts++)for(const[f,w]of[['plex.ttf','400'],['plexb.ttf','700']])new FontFace('Plex',`url(${f})`,{weight:w}).load().then(x=>document.fonts.add(x)).catch(()=>{});S.querySelectorAll('img[data-src]').forEach(e=>{e.src=e.dataset.src;e.removeAttribute('data-src')});if(tk.dataset.poster){tk.poster=tk.dataset.poster;delete tk.dataset.poster}}   // the office pictures: after the sky is on screen
 addEventListener('load',()=>setTimeout(()=>{later();if(navigator.connection?.saveData)return;if(PH)Promise.all([loadTalk(),pack(0)]).then(()=>{if(S.dataset.v=='start')film();rest4()});else if(S.classList.contains('tall'))loadTalk().then(()=>{if(S.dataset.v=='start')film()});else{if(S.dataset.v=='start')film();fill()}},400))
 // wide screens: the start of the journey first, her voice after it, so the two never share the line
 let fl=0;const fill=()=>{if(fl++)return;let n=0;const t=setInterval(()=>{const b=mv.buffered,ok=b.length&&b.end(b.length-1)>mv.currentTime+7;if(tk.getAttribute('src'))clearInterval(t);else if(ok||++n>40){clearInterval(t);loadTalk()}},250)}
 // phones: the other pictures of her come once the journey is safely ahead
 const rest4=()=>{let n=0;const t=setInterval(async()=>{const b=mv.buffered,ok=!mvs||(b.length&&b.end(b.length-1)>Math.min(mv.currentTime+9,(mv.duration||99)-1));if(ok||++n>60){clearInterval(t);for(const i of[4,1,2,3])await pack(i)}},250)}
-const talking=()=>!!seg
+let said=false;const talking=()=>!!seg
 function jump(a,soft){const c=cv.getContext('2d'),t=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.style.transition='opacity .38s';cv.style.opacity=0}));if(Math.abs(tk.currentTime-a)<.1)return;if(soft&&tk.readyState>1){if(PH){c.clearRect(0,0,1920,1080);c.drawImage(px,800,60)}else c.drawImage(tk,0,0,1920,1080);cv.style.transition='none';cv.style.opacity=1}tk.currentTime=a;tk.addEventListener('seeked',t,{once:true})}
-function talk(n,done){const mid=!!seg;hush();voice();if(PH){pack(0);pack({welcome:0,individuals:1,companies:2,work:3}[n]);pack(4)}const[a,b]=SEG[n];seg=[a,b,done];jump(a,mid);tk.play().catch(end);mix()}
+function talk(n,done){const mid=!!seg;hush();voice();const[a,b]=SEG[n];const me=seg=[a,b,done];jump(a,mid);
+ if(PH){const f=Math.round(a*24),i={welcome:0,individuals:1,companies:2,work:3}[n];pack(i).then(()=>pack(4));const t0=performance.now(),L=Math.floor(b*24)-1;let g0=-1
+  const say=()=>{if(seg!=me)return;let k=f;while(FR[k])k++;const got=k-f,need=L-f,el=(performance.now()-t0)/1000;if(g0<0)g0=got;const rate=el>.3?(got-g0)/el:0
+   if(k>L||(got>=30&&rate*((need)/24)>need-got+12)||el>6){let h=0;while(h<9&&BM.get(f+h))h++;if(h>3||el>6){said=true,tk.play().catch(end),mix();return}}setTimeout(say,40)};return void say()}
+ tk.play().catch(end);mix()}
 function end(){const d=seg&&seg[2];seg=null;rest();mix();d&&d()}
 function rest(mid){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return void tk.pause();resting=true;voice();jump(REST[0],mid);tk.play().catch(()=>{})}
 function hush(){clearTimeout(wait);seg=null;resting=false;tk.pause()}
@@ -287,7 +297,7 @@ function depth(t){if(calm)return;const v=S.dataset.v,st=v=='start',L=S.classList
  const x=mx*am,y=my*am,m=(q,k,X=0,Y=0)=>{const e=$(q);if(e)e.style.translate=`${(X-x*k).toFixed(2)}px ${(Y-y*k*.7).toFixed(2)}px`}
  if(st){m('#far',7);m('#earth',L?9:20,L?26:0,L?-150:0);m('#name',L?4:36);m('#role',L?4:30)}else{m('#desk .cam',L?5:11);for(const q of['#ping','#hint'])m(q,L?5:11)}}
 // office music: quiet, always under her voice, almost silent while an ad plays
-const amb=new Audio('office_q.mp3?1798307953'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
+const amb=new Audio('office_q.mp3?1798308277'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
 const mix=()=>{const v=S.dataset.v,ad=!!document.querySelector('#big video');want=!mus||v=='start'||v=='film'?0:ad?.12:talking()?.42:1;if(want&&amb.paused)amb.play().catch(()=>{});mv.muted=!mus}
 setInterval(()=>{lvl+=Math.sign(want-lvl)*Math.min(Math.abs(want-lvl),want<lvl?.07:.03);amb.volume=Math.min(1,Math.max(0,lvl));if(!lvl&&!want&&!amb.paused)amb.pause()},50)
 const svc={ind:[['Professional CV','سيرة ذاتية احترافية','صياغة واضحة وتصميم مرتب'],['Presentations','عروض تقديمية','للكلية أو العمل أو مشروعك'],['Job Applications','رسائل توظيف','أكتب رسالتك وأرسلها <br>من إيميلك لشركات كثيرة'],['AI Projects','مشاريع بالذكاء الاصطناعي','من الفكرة إلى التسليم']],
@@ -344,7 +354,7 @@ let pop=false;const keep=(st,f)=>{try{history[f+'State'](st,'',st.v=='start'?loc
 addEventListener('popstate',e=>{const v=e.state?.v||'start';pop=true;if(!big.hidden&&e.state?.ad==null)shut();if(v!=S.dataset.v&&!(v=='work'&&S.dataset.v=='towork'))go(v);pop=false})
 function show(v){const was=S.dataset.v;if(!pop&&v!='film')keep({v},was=='film'?'replace':'push');else if(!pop)keep({v},'push');S.querySelectorAll('#dock [data-go]').forEach(b=>b.dataset.go==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(was=='start')S.classList.add('done');if(v=='start'){t0=tp=0;requestAnimationFrame(stars)}if(kb)setTimeout(()=>{if(S.dataset.v==v)$({film:'#skip',seat:'#card',menu:'.menu',ind:'a.ind',com:'a.com',work:'.c'}[v])?.focus({preventScroll:true})},900);S.dataset.v=v;S.classList.toggle('on',['menu','ind','com'].includes(v));mix()}
 $('#card').onclick=()=>{if(S.dataset.v=='seat'){ready();go('menu')}}
-let woke=false;const wake=v=>{if(woke)return;woke=true;v=='film'&&!S.classList.contains('tall')?fill():voice();for(const m of[tk,amb]){const q=m.muted;m.muted=true;const p=m.play();p&&p.then(()=>{if(!(m==tk?seg||resting:want))m.pause();m.muted=q}).catch(()=>m.muted=q)}};S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{wake(b.dataset.go);go(b.dataset.go)});mv.onended=()=>go('seat');mv.addEventListener('webkitendfullscreen',()=>{if(S.dataset.v=='film')go('seat')});mv.onwaiting=()=>{S.classList.add('see');clearTimeout(hid)};mv.onplaying=()=>{if(S.dataset.v=='film')see()};$('#mus').onclick=e=>{mus=!mus;e.currentTarget.setAttribute('aria-pressed',mus);mix()};document.addEventListener('visibilitychange',()=>{if(document.hidden){amb.pause();mv.pause();tk.pause()}else{if(S.dataset.v=='film')mv.play().catch(()=>{});if(seg||resting)tk.play().catch(()=>{});mix()}});addEventListener('keydown',e=>{if(e.key=='Escape'&&!big.hidden)return stop();if(e.key=='Escape'&&S.dataset.v!='start')go({film:'seat',menu:'menu',seat:'menu'}[S.dataset.v]||'menu')})
+let woke=false;const wake=v=>{if(woke)return;woke=true;v=='film'&&!S.classList.contains('tall')?fill():voice();for(const m of[tk,amb]){const q=m.muted;m.muted=true;const p=m.play();p&&p.then(()=>{if(!(m==tk?PH?said:seg||resting:want))m.pause();m.muted=q}).catch(()=>m.muted=q)}};S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{wake(b.dataset.go);go(b.dataset.go)});mv.onended=()=>go('seat');mv.addEventListener('webkitendfullscreen',()=>{if(S.dataset.v=='film')go('seat')});mv.onwaiting=()=>{S.classList.add('see');clearTimeout(hid)};mv.onplaying=()=>{if(S.dataset.v=='film')see()};$('#mus').onclick=e=>{mus=!mus;e.currentTarget.setAttribute('aria-pressed',mus);mix()};document.addEventListener('visibilitychange',()=>{if(document.hidden){amb.pause();mv.pause();tk.pause()}else{if(S.dataset.v=='film')mv.play().catch(()=>{});if(seg||resting)tk.play().catch(()=>{});mix()}});addEventListener('keydown',e=>{if(e.key=='Escape'&&!big.hidden)return stop();if(e.key=='Escape'&&S.dataset.v!='start')go({film:'seat',menu:'menu',seat:'menu'}[S.dataset.v]||'menu')})
 S.querySelectorAll('.c').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.x)/r.width-.5)*18+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.y)/r.height)*12+'deg');c.style.setProperty('--k',1.02)};c.onpointerleave=()=>c.removeAttribute('style')
  c.onclick=()=>present(+c.dataset.i);c.onpointerenter=e=>{if(e.pointerType=='mouse'){hov=c;peek(c)}};c.addEventListener('pointerleave',()=>{hov=null;peek(null)})})
 // the laptop is alive: the ad under the mouse plays, and when nobody chooses, they take turns
