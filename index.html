@@ -225,7 +225,7 @@ button.w span,a.w{background:linear-gradient(118deg,#ffffff4d 0,#ffffff12 26%,#f
 .ry{position:relative;display:inline-block;white-space:nowrap}.ry svg{display:block;height:1em;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:6px}.ry i{position:absolute;inset:0;overflow:hidden;opacity:0;font-size:.3em}small .ry svg{stroke-width:0}
 </style>
 <main id="view"><div id="stage" data-v="start">
- <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798308277" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798308277" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
+ <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798308459" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798308459" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
   <button id="card" aria-label="Press the card"></button><i id="ping"></i><h2 class="vh">Services for individuals, services for companies, my work and contact</h2><p id="hint"><b>Touch the card</b><small>اضغط البطاقة</small></p>
   <button class="w L menu" style="--i:0;right:1130px;top:215px" data-go="ind"><span><b>For Individuals</b><small>خدماتي للأفراد</small></span></button>
   <button class="w L menu" style="--i:2;right:1180px;top:455px" data-go="work"><span><b>My Work</b><small>ملف أعمالي</small></span></button>
@@ -270,22 +270,22 @@ function paint(){const n=Math.min(569,Math.floor(tk.currentTime*24+.02)),near=k=
  let k=n;while(k>n-2&&!BM.get(k))k--;if(k!=pf&&BM.get(k)){px.getContext('2d').drawImage(BM.get(k),0,0);pf=k}}
 // her own voice, spoken by her in the room: each choice plays its own part of the take, then she waits, smiling
 const SEG={"welcome":[0,5.252],"individuals":[5.302,8.252],"companies":[8.302,11.293],"work":[11.343,14.752]},REST=[14.802,23.74];let seg=null,wait=null,resting=false
-const TK=PH?'ph/voice.m4a':'talk_web.mp4?1798308277',ac=new AbortController();let tb
+const TK=PH?'ph/voice.m4a':'talk_web.mp4?1798308459',ac=new AbortController();let tb
 const loadTalk=()=>tb||(tb=fetch(TK,{signal:ac.signal}).then(r=>r.blob()).then(b=>{if(!tk.getAttribute('src'))tk.src=URL.createObjectURL(b)}).catch(()=>voice()))   // whole file in memory: every part starts at once, on any host
 const voice=()=>{later();if(!tk.getAttribute('src')){tk.src=TK;ac.abort()}}   // pressed before it arrived: stream it instead
-let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798308277':'journey2.mp4?1798308277';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
+let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798308459':'journey2.mp4?1798308459';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
 let fonts=0;const later=()=>{if(!fonts++)for(const[f,w]of[['plex.ttf','400'],['plexb.ttf','700']])new FontFace('Plex',`url(${f})`,{weight:w}).load().then(x=>document.fonts.add(x)).catch(()=>{});S.querySelectorAll('img[data-src]').forEach(e=>{e.src=e.dataset.src;e.removeAttribute('data-src')});if(tk.dataset.poster){tk.poster=tk.dataset.poster;delete tk.dataset.poster}}   // the office pictures: after the sky is on screen
 addEventListener('load',()=>setTimeout(()=>{later();if(navigator.connection?.saveData)return;if(PH)Promise.all([loadTalk(),pack(0)]).then(()=>{if(S.dataset.v=='start')film();rest4()});else if(S.classList.contains('tall'))loadTalk().then(()=>{if(S.dataset.v=='start')film()});else{if(S.dataset.v=='start')film();fill()}},400))
 // wide screens: the start of the journey first, her voice after it, so the two never share the line
 let fl=0;const fill=()=>{if(fl++)return;let n=0;const t=setInterval(()=>{const b=mv.buffered,ok=b.length&&b.end(b.length-1)>mv.currentTime+7;if(tk.getAttribute('src'))clearInterval(t);else if(ok||++n>40){clearInterval(t);loadTalk()}},250)}
 // phones: the other pictures of her come once the journey is safely ahead
-const rest4=()=>{let n=0;const t=setInterval(async()=>{const b=mv.buffered,ok=!mvs||(b.length&&b.end(b.length-1)>Math.min(mv.currentTime+9,(mv.duration||99)-1));if(ok||++n>60){clearInterval(t);for(const i of[4,1,2,3])await pack(i)}},250)}
+const rest4=()=>{let n=0;const t=setInterval(async()=>{const b=mv.buffered,ok=!mvs||(b.length&&b.end(b.length-1)>Math.min(mv.currentTime+9,(mv.duration||99)-1));if(ok||++n>60){clearInterval(t);packs()}},250)};const packs=async()=>{for(const i of[1,2,3,4])await pack(i)}   // the sentences first, the waiting smile last
 let said=false;const talking=()=>!!seg
 function jump(a,soft){const c=cv.getContext('2d'),t=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.style.transition='opacity .38s';cv.style.opacity=0}));if(Math.abs(tk.currentTime-a)<.1)return;if(soft&&tk.readyState>1){if(PH){c.clearRect(0,0,1920,1080);c.drawImage(px,800,60)}else c.drawImage(tk,0,0,1920,1080);cv.style.transition='none';cv.style.opacity=1}tk.currentTime=a;tk.addEventListener('seeked',t,{once:true})}
 function talk(n,done){const mid=!!seg;hush();voice();const[a,b]=SEG[n];const me=seg=[a,b,done];jump(a,mid);
- if(PH){const f=Math.round(a*24),i={welcome:0,individuals:1,companies:2,work:3}[n];pack(i).then(()=>pack(4));const t0=performance.now(),L=Math.floor(b*24)-1;let g0=-1
+ if(PH){const f=Math.round(a*24),i={welcome:0,individuals:1,companies:2,work:3}[n];pack(i).then(packs);const t0=performance.now(),L=Math.floor(b*24)-1;let g0=-1
   const say=()=>{if(seg!=me)return;let k=f;while(FR[k])k++;const got=k-f,need=L-f,el=(performance.now()-t0)/1000;if(g0<0)g0=got;const rate=el>.3?(got-g0)/el:0
-   if(k>L||(got>=30&&rate*((need)/24)>need-got+12)||el>6){let h=0;while(h<9&&BM.get(f+h))h++;if(h>3||el>6){said=true,tk.play().catch(end),mix();return}}setTimeout(say,40)};return void say()}
+   if(k>L||(got>=30&&rate*((need)/24)>need-got+12)||el>12){let h=0;while(h<9&&BM.get(f+h))h++;if(h>3||el>12){said=true,tk.play().catch(end),mix();return}}setTimeout(say,40)};return void say()}
  tk.play().catch(end);mix()}
 function end(){const d=seg&&seg[2];seg=null;rest();mix();d&&d()}
 function rest(mid){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return void tk.pause();resting=true;voice();jump(REST[0],mid);tk.play().catch(()=>{})}
@@ -297,7 +297,7 @@ function depth(t){if(calm)return;const v=S.dataset.v,st=v=='start',L=S.classList
  const x=mx*am,y=my*am,m=(q,k,X=0,Y=0)=>{const e=$(q);if(e)e.style.translate=`${(X-x*k).toFixed(2)}px ${(Y-y*k*.7).toFixed(2)}px`}
  if(st){m('#far',7);m('#earth',L?9:20,L?26:0,L?-150:0);m('#name',L?4:36);m('#role',L?4:30)}else{m('#desk .cam',L?5:11);for(const q of['#ping','#hint'])m(q,L?5:11)}}
 // office music: quiet, always under her voice, almost silent while an ad plays
-const amb=new Audio('office_q.mp3?1798308277'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
+const amb=new Audio('office_q.mp3?1798308459'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
 const mix=()=>{const v=S.dataset.v,ad=!!document.querySelector('#big video');want=!mus||v=='start'||v=='film'?0:ad?.12:talking()?.42:1;if(want&&amb.paused)amb.play().catch(()=>{});mv.muted=!mus}
 setInterval(()=>{lvl+=Math.sign(want-lvl)*Math.min(Math.abs(want-lvl),want<lvl?.07:.03);amb.volume=Math.min(1,Math.max(0,lvl));if(!lvl&&!want&&!amb.paused)amb.pause()},50)
 const svc={ind:[['Professional CV','سيرة ذاتية احترافية','صياغة واضحة وتصميم مرتب'],['Presentations','عروض تقديمية','للكلية أو العمل أو مشروعك'],['Job Applications','رسائل توظيف','أكتب رسالتك وأرسلها <br>من إيميلك لشركات كثيرة'],['AI Projects','مشاريع بالذكاء الاصطناعي','من الفكرة إلى التسليم']],
