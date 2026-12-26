@@ -145,7 +145,7 @@ button.w span,a.w{background:linear-gradient(118deg,#ffffff4d 0,#ffffff12 26%,#f
 .ry{position:relative;display:inline-block;white-space:nowrap}.ry svg{display:block;height:1em;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:6px}.ry i{position:absolute;inset:0;overflow:hidden;opacity:0;font-size:.3em}small .ry svg{stroke-width:0}
 </style>
 <main id="view"><div id="stage" data-v="start">
- <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798294995" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798294995" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
+ <section class="s" id="desk"><div class="cam"><video id="tk" playsinline preload="auto" data-poster="talk.jpg?1798295215" aria-label="Hamsah Khateeb at the marble desk, speaking to the visitor"></video><canvas id="cv" width="1920" height="1080"></canvas><img id="cardimg" data-src="card.webp?1798295215" width="1920" height="1080" alt="A glossy black glass card on the desk"><div id="dim"></div></div>
   <button id="card" aria-label="Press the card"></button><i id="ping"></i><p id="hint"><b>Touch the card</b><small>اضغط البطاقة</small></p>
   <button class="w L menu" style="--i:0;right:1130px;top:215px" data-go="ind"><span><b>For Individuals</b><small>خدماتي للأفراد</small></span></button>
   <button class="w L menu" style="--i:2;right:1180px;top:455px" data-go="work"><span><b>My Work</b><small>ملف أعمالي</small></span></button>
@@ -164,10 +164,10 @@ button.w span,a.w{background:linear-gradient(118deg,#ffffff4d 0,#ffffff12 26%,#f
 const S=document.querySelector('#stage'),$=q=>S.querySelector(q),W='works/',tk=$('#tk'),cv=$('#cv')
 // her recording, spoken by her in the room: each choice plays its own part of the take, then she waits, smiling
 const SEG={"welcome":[0,5.543],"individuals":[5.593,8.71],"companies":[8.76,12.127],"work":[12.177,15.627]},REST=[15.677, 24.627];let seg=null,wait=null,resting=false
-const TK='talk_web.mp4?1798294995',ac=new AbortController();let tb
-const loadTalk=()=>tb||(tb=fetch('talk_web.mp4?1798294995',{signal:ac.signal}).then(r=>r.blob()).then(b=>{if(!tk.getAttribute('src'))tk.src=URL.createObjectURL(b)}).catch(()=>voice()))   // whole file in memory: every part starts at once, on any host
+const TK='talk_web.mp4?1798295215',ac=new AbortController();let tb
+const loadTalk=()=>tb||(tb=fetch('talk_web.mp4?1798295215',{signal:ac.signal}).then(r=>r.blob()).then(b=>{if(!tk.getAttribute('src'))tk.src=URL.createObjectURL(b)}).catch(()=>voice()))   // whole file in memory: every part starts at once, on any host
 const voice=()=>{later();if(!tk.getAttribute('src')){tk.src=TK;ac.abort()}}   // pressed before it arrived: stream it instead
-let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798294995':'journey2.mp4?1798294995';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
+let mvs='';const film=()=>{const f=S.classList.contains('tall')?'journeyT.mp4?1798295215':'journey2.mp4?1798295215';if(mvs!=f){mvs=f;mv.poster='journey0.jpg';mv.preload='auto';mv.src=f}}
 let fonts=0;const later=()=>{if(!fonts++)for(const[f,w]of[['plex.ttf','400'],['plexb.ttf','700']])new FontFace('Plex',`url(${f})`,{weight:w}).load().then(x=>document.fonts.add(x)).catch(()=>{});S.querySelectorAll('img[data-src]').forEach(e=>{e.src=e.dataset.src;e.removeAttribute('data-src')});if(tk.dataset.poster){tk.poster=tk.dataset.poster;delete tk.dataset.poster}}   // the office pictures: after the sky is on screen
 addEventListener('load',()=>setTimeout(()=>{later();if(!navigator.connection?.saveData)loadTalk().then(()=>{if(S.dataset.v=='start')film()})},400))
 const talking=()=>!!seg
@@ -178,7 +178,7 @@ function rest(mid){if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 function hush(){clearTimeout(wait);seg=null;resting=false;tk.pause()}
 const watch=()=>{if(!tk.seeking){if(seg&&tk.currentTime>=seg[1])end();else if(resting&&tk.currentTime>=REST[1])tk.currentTime=REST[0]}requestAnimationFrame(watch)}
 // office music: quiet, always under her voice, almost silent while an ad plays
-const amb=new Audio('office_q.mp3?1798294995'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
+const amb=new Audio('office_q.mp3?1798295215'),mv=$('#mv');amb.loop=true;let mus=true,lvl=0,want=0;amb.volume=0
 const mix=()=>{const v=S.dataset.v,ad=!!document.querySelector('#big video');want=!mus||v=='start'||v=='film'?0:ad?.12:talking()?.42:1;if(want&&amb.paused)amb.play().catch(()=>{});mv.muted=!mus}
 setInterval(()=>{lvl+=Math.sign(want-lvl)*Math.min(Math.abs(want-lvl),want<lvl?.07:.03);amb.volume=Math.min(1,Math.max(0,lvl));if(!lvl&&!want&&!amb.paused)amb.pause()},50)
 const svc={ind:[['Professional CV','سيرة ذاتية احترافية','صياغة واضحة وتصميم مرتب'],['Presentations','عروض تقديمية','للكلية أو العمل أو مشروعك'],['Job Applications','رسائل توظيف','أكتب رسالتك وأرسلها <br>من إيميلك لشركات كثيرة'],['AI Projects','مشاريع بالذكاء الاصطناعي','من الفكرة إلى التسليم']],
@@ -213,7 +213,7 @@ let hid;const see=()=>{S.classList.add('see');clearTimeout(hid);hid=setTimeout((
 const ready=()=>S.classList.add('ready')
 function go(v){stop();if(v=='call')return void open(WA,'_blank','noopener');const from=S.dataset.v,mid=!!seg;hush()
  if(v=='work'&&['menu','ind','com'].includes(from)){S.dataset.v='towork';S.classList.remove('on');return void talk('work',()=>{hush();show('work')})}
- show(v);if(v=='film'){film();mv.currentTime=0;mv.play().catch(()=>go('seat'))}else mv.pause()
+ show(v);if(v=='film'){film();mv.currentTime=0;mv.play().catch(()=>go('seat'))}else{mv.pause();if(from=='start'&&mvs){mv.removeAttribute('src');mv.load();mvs=''}}   // skipped: stop downloading the film
  if(v=='seat'){S.classList.remove('ready');wait=setTimeout(()=>{talk('welcome',ready);setTimeout(ready,2600)},from=='film'?0:500)}
  if(v=='menu')rest(mid);if(v=='ind'||v=='com'){seg=mid?[0,0]:null;talk(v=='ind'?'individuals':'companies')};mix()}
 let kb=false;addEventListener('keydown',()=>kb=true,true);addEventListener('pointerdown',()=>kb=false,true)
